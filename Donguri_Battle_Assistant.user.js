@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Donguri Battle Assistant
 // @namespace    https://donguri.world/
-// @version      11.0.2.1
+// @version      12.0.0.0
 // @description  5ちゃんねるのどんぐりシステムから派生したゲームの操作性を改善するためのユーザースクリプト
 // @author       福呼び草 / Assistant: ChatGPT（OpenAI）
 // @license      MIT license
@@ -66,7 +66,7 @@
   // =========================
   // スクリプト自身のバージョン（スクリプト情報表示用）
   // =========================
-  const DBA_VERSION = '11.0.2.1';
+  const DBA_VERSION = '12.0.0.0';
 
   console.log('[DBA] BOOT', 'ver=', DBA_VERSION, 'href=', location.href);
 
@@ -1475,6 +1475,17 @@
       .dba-alpha-host > #game-viewport {
         max-height: calc(100dvh - 9rem);
       }
+    }
+    /* /alpha：全画面レイアウトではゲームとDBAを縦に並べる */
+    #alpha-game-area.dba-alpha-host {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+    #alpha-game-area.dba-alpha-host > #game-viewport {
+      position: relative;
+      inset: auto;
+      max-height: none;
     }
     #dba-function-section.dba-alpha-function-section {
       position: static;
